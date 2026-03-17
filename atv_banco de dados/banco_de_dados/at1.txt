@@ -1,0 +1,109 @@
+table itens {
+  id uuid [pk]
+  nome varchar
+  tipo varchar
+  peso_unitario decimal
+  status varchar
+}
+
+table estoque {
+  id uuid [pk]
+  item_id uuid
+  quantidade_total int
+}
+
+table clientes {
+  id uuid [pk]
+  nome varchar
+  telefone varchar
+}
+
+table locacoes {
+  id uuid [pk]
+  cliente_id uuid
+  data_inicio datetime
+  data_fim datetime
+  status varchar
+}
+
+table locacao_itens {
+  id uuid [pk]
+  locacao_id uuid
+  item_id uuid
+  quantidade int
+}
+
+table combos {
+  id uuid [pk]
+  nome varchar
+}
+
+table combo_itens {
+  id uuid [pk]
+  combo_id uuid
+  item_id uuid
+  quantidade int
+}
+
+table caminhoes {
+  id uuid [pk]
+  nome varchar
+  capacidade_peso decimal
+}
+
+table motoristas {
+  id uuid [pk]
+  nome varchar
+}
+
+table entregas {
+  id uuid [pk]
+  locacao_id uuid
+  caminhao_id uuid
+  motorista_id uuid
+  peso_total decimal
+}
+
+table manutencoes {
+  id uuid [pk]
+  item_id uuid
+  data datetime
+  descricao varchar
+  custo decimal
+}
+
+table pagamentos {
+  id uuid [pk]
+  locacao_id uuid
+  valor_total decimal
+  status varchar
+}
+
+table parcelas {
+  id uuid [pk]
+  pagamento_id uuid
+  valor decimal
+  data_vencimento datetime
+  pago boolean
+}
+
+ref: estoque.item_id > itens.id
+
+ref: locacoes.cliente_id > clientes.id
+
+ref: locacao_itens.locacao_id > locacoes.id
+ref: locacao_itens.item_id > itens.id
+
+ref: combo_itens.combo_id > combos.id
+ref: combo_itens.item_id > itens.id
+
+ref: entregas.locacao_id > locacoes.id
+ref: entregas.caminhao_id > caminhoes.id
+ref: entregas.motorista_id > motoristas.id
+
+ref: manutencoes.item_id > itens.id
+
+ref: pagamentos.locacao_id > locacoes.id
+ref: parcelas.pagamento_id > pagamentos.id
+
+Ref: "estoque"."item_id" < "estoque"."id"
